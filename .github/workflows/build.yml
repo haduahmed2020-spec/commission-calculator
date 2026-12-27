@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o project.zip
+      - run: sed -i '/^import android.content.\*;/a import android.content.ClipboardManager;' app/src/main/java/com/commission/floating/FloatingService.java
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
